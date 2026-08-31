@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awards — icodewithyou</title>
+  <meta name="description" content="Competition placements from icodewithyou students and instructors — coding, robotics, math, and science." />
+  <meta property="og:title" content="Awards — icodewithyou" />
+  <meta property="og:description" content="Competition placements from icodewithyou students and instructors." />
+  <meta property="og:image" content="images/og-image.png" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <img src="images/logo-horizontal.png" alt="icodewithyou" />
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="awards.html" aria-current="page">Awards</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html" class="btn btn--primary" style="padding: 10px 20px">Book a trial</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="section container">
+    <span class="eyebrow reveal">Awards</span>
+    <h1 class="section-heading reveal">Real placements from real competitions</h1>
+    <p class="section-lead reveal">Ours and our students'.</p>
+
+    <div class="stat-grid">
+      <div class="stat-tile reveal"><div class="value" data-count-to="6">0</div><div class="label">Total awards</div></div>
+      <div class="stat-tile reveal"><div class="value" data-count-to="2">0</div><div class="label">First place</div></div>
+      <div class="stat-tile reveal"><div class="value" data-count-to="4">0</div><div class="label">Student wins</div></div>
+      <div class="stat-tile reveal"><div class="value" data-count-to="3">0</div><div class="label">Competitions</div></div>
+    </div>
+
+    <div class="chip-group" id="who-filters">
+      <button class="chip is-active" data-who="all">All</button>
+      <button class="chip" data-who="student">Students'</button>
+      <button class="chip" data-who="mine">Mine</button>
+    </div>
+    <div class="chip-group" id="category-filters">
+      <button class="chip is-active" data-category="all">All categories</button>
+      <button class="chip" data-category="Coding">Coding</button>
+      <button class="chip" data-category="Robotics">Robotics</button>
+      <button class="chip" data-category="Math">Math</button>
+      <button class="chip" data-category="Science">Science</button>
+    </div>
+    <div class="chip-group" id="year-filters">
+      <button class="chip is-active" data-year="all">All years</button>
+      <button class="chip" data-year="2026">2026</button>
+      <button class="chip" data-year="2025">2025</button>
+      <button class="chip" data-year="2024">2024</button>
+      <button class="chip" data-year="2023">2023</button>
+    </div>
+
+    <div class="award-grid" id="award-grid">
+      <!-- award-1 -->
+      <div class="award-card reveal" data-who="student" data-category="Coding" data-year="2026">
+        <div class="award-card__bar" style="background: var(--gold);"></div>
+        <div class="award-card__body">
+          <div class="award-card__top">
+            <div class="medal-tile" style="background: var(--gold);">1</div>
+            <span class="award-card__year">2026</span>
+          </div>
+          <div class="award-card__place">1st Place</div>
+          <div class="award-card__competition">IDE SumoBot (Primary)</div>
+          <div class="award-card__organiser">Nullspace · Coding</div>
+          <button class="award-card__toggle btn btn--outline" style="padding: 8px 16px; font-size: 0.85rem;">Read more</button>
+          <div class="award-card__desc">[Two or three sentences on what the student built or solved to win this award, written for a student reader.]</div>
+          <div class="award-card__footer">
+            <span class="avatar">C</span>
+            <span class="name">Chang Jun Qi Josiah</span>
+            <span class="tag--who">Student</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- award-2 -->
+      <div class="award-card reveal" data-who="student" data-category="Robotics" data-year="2026">
+        <div class="award-card__bar" style="background: var(--silver);"></div>
+        <div class="award-card__body">
+          <div class="award-card__top">
+            <div class="medal-tile" style="background: var(--silver);">2</div>
+            <span class="award-card__year">2026</span>
+          </div>
+          <div class="award-card__place">2nd Place</div>
+          <div class="award-card__competition">IDE SumoBot (Primary)</div>
+          <div class="award-card__organiser">Nullspace · Robotics</div>
+          <button class="award-card__toggle btn btn--outline" style="padding: 8px 16px; font-size: 0.85rem;">Read more</button>
+          <div class="award-card__desc">[Two or three sentences on what the student built or solved to win this award, written for a student reader.]</div>
+          <div class="award-card__footer">
+            <span class="avatar">N</span>
+            <span class="name">Nadira Sze Yu Shahnawaz</span>
+            <span class="tag--who">Student</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- award-3 -->
+      <div class="award-card reveal" data-who="student" data-category="Math" data-year="2025">
+        <div class="award-card__bar" style="background: var(--bronze);"></div>
+        <div class="award-card__body">
+          <div class="award-card__top">
+            <div class="medal-tile" style="background: var(--bronze);">3</div>
+            <span class="award-card__year">2025</span>
+          </div>
+          <div class="award-card__place">3rd Place</div>
+          <div class="award-card__competition">[Competition name]</div>
+          <div class="award-card__organiser">[Organiser name] · Math</div>
+          <button class="award-card__toggle btn btn--outline" style="padding: 8px 16px; font-size: 0.85rem;">Read more</button>
+          <div class="award-card__desc">[Two or three sentences on what the student built or solved to win this award, written for a student reader.]</div>
+          <div class="award-card__footer">
+            <span class="avatar">S</span>
+            <span class="name">[Student name]</span>
+            <span class="tag--who">Student</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- award-4 -->
+      <div class="award-card reveal" data-who="student" data-category="Science" data-year="2025">
+        <div class="award-card__bar" style="background: var(--sky);"></div>
+        <div class="award-card__body">
+          <div class="award-card__top">
+            <div class="medal-tile" style="background: var(--sky);">M</div>
+            <span class="award-card__year">2025</span>
+          </div>
+          <div class="award-card__place">Honorable Mention</div>
+          <div class="award-card__competition">[Competition name]</div>
+          <div class="award-card__organiser">[Organiser name] · Science</div>
+          <button class="award-card__toggle btn btn--outline" style="padding: 8px 16px; font-size: 0.85rem;">Read more</button>
+          <div class="award-card__desc">[Two or three sentences on what the student built or solved to win this award, written for a student reader.]</div>
+          <div class="award-card__footer">
+            <span class="avatar">S</span>
+            <span class="name">[Student name]</span>
+            <span class="tag--who">Student</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- award-5 -->
+      <div class="award-card reveal" data-who="mine" data-category="Coding" data-year="2024">
+        <div class="award-card__bar" style="background: var(--gold);"></div>
+        <div class="award-card__body">
+          <div class="award-card__top">
+            <div class="medal-tile" style="background: var(--gold);">1</div>
+            <span class="award-card__year">2024</span>
+          </div>
+          <div class="award-card__place">1st Place</div>
+          <div class="award-card__competition">[Competition name]</div>
+          <div class="award-card__organiser">[Organiser name] · Coding</div>
+          <button class="award-card__toggle btn btn--outline" style="padding: 8px 16px; font-size: 0.85rem;">Read more</button>
+          <div class="award-card__desc">[Two or three sentences on the project or result that earned this award, written in first person or third person consistently.]</div>
+          <div class="award-card__footer">
+            <span class="avatar">F</span>
+            <span class="name">[Founder name]</span>
+            <span class="tag--who">Instructor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- award-6 -->
+      <div class="award-card reveal" data-who="mine" data-category="Robotics" data-year="2023">
+        <div class="award-card__bar" style="background: var(--silver);"></div>
+        <div class="award-card__body">
+          <div class="award-card__top">
+            <div class="medal-tile" style="background: var(--silver);">2</div>
+            <span class="award-card__year">2023</span>
+          </div>
+          <div class="award-card__place">2nd Place</div>
+          <div class="award-card__competition">[Competition name]</div>
+          <div class="award-card__organiser">[Organiser name] · Robotics</div>
+          <button class="award-card__toggle btn btn--outline" style="padding: 8px 16px; font-size: 0.85rem;">Read more</button>
+          <div class="award-card__desc">[Two or three sentences on the project or result that earned this award, written in first person or third person consistently.]</div>
+          <div class="award-card__footer">
+            <span class="avatar">F</span>
+            <span class="name">[Founder name]</span>
+            <span class="tag--who">Instructor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="empty-state" id="award-empty" style="display: none;">
+      No awards match those filters yet — try a different combination.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="images/logo-badge.png" alt="icodewithyou badge" />
+          <p>Real projects from week one — games, apps, robots, and competition entries.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="awards.html">Awards</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:icodewithyou@gmail.com">icodewithyou@gmail.com</a></li>
+            <li><a href="tel:+6588633005">+65 8863 3005</a></li>
+            <li><a href="https://www.tiktok.com/@icodewithyou0" target="_blank" rel="noopener">TikTok @icodewithyou0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 icodewithyou. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/awards.js"></script>
+</body>
+</html>

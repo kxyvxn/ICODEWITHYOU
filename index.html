@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  ICODEWITHYOU — single-file website.
+  Everything is in this one file: CSS in the <style> tag below, JS in the
+  <script> tag near the bottom. Open this file by double-clicking it, or
+  edit it in any text editor.
+
+  THINGS YOU WILL LIKELY WANT TO EDIT:
+  1. WHATSAPP NUMBER — search for "6588633005" in this file. That is the
+     phone number already listed elsewhere on the site (+65 8863 3005),
+     written in wa.me format (country code, no spaces, no +). If that
+     number is NOT on WhatsApp, replace every "6588633005" below with the
+     right one, same format.
+  2. Anything wrapped in [square brackets] is a placeholder — real content
+     hasn't been supplied yet. See CONTENT-TODO.md for the full list.
+  3. Colours live as CSS variables at the top of the <style> block below —
+     change a colour once there and it updates everywhere.
+-->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>icodewithyou — Coding, robotics & math classes for kids</title>
+<meta name="description" content="Small-group coding, robotics and math classes in Bishan, Singapore. Real projects from week one — games, apps, robots, competition entries. Book a free trial." />
+<link rel="canonical" href="https://www.icodewithyou.com/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="icodewithyou — Coding, robotics & math classes for kids" />
+<meta property="og:description" content="Small-group coding, robotics and math classes in Bishan, Singapore. Real projects from week one." />
+<meta property="og:image" content="images/og-image.png" />
+<meta property="og:url" content="https://www.icodewithyou.com/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="icodewithyou — Coding, robotics & math classes for kids" />
+<meta name="twitter:description" content="Small-group coding, robotics and math classes in Bishan, Singapore." />
+<meta name="twitter:image" content="images/og-image.png" />
+
+<link rel="icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "icodewithyou",
+  "description": "Small-group coding, robotics and math classes for kids in Bishan, Singapore.",
+  "url": "https://www.icodewithyou.com/",
+  "email": "icodewithyou@gmail.com",
+  "telephone": "+65 8863 3005",
+  "image": "https://www.icodewithyou.com/images/og-image.png",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bishan",
+    "addressCountry": "SG"
+  },
+  "sameAs": ["https://www.tiktok.com/@icodewithyou0"]
+}
+</script>
+
+<style>
+  /* ============ 1. COLOURS & BASE — change once here, updates everywhere ============ */
+  :root{
+    --navy:#1E3A5F;        /* main dark colour — headings, header, footer */
+    --navy-soft:#2C4E77;   /* secondary dark — hover states */
+    --navy-deep:#152B47;   /* deepest dark — text on light backgrounds */
+    --sky:#9FC5E0;         /* brand blue accent */
+    --sky-mid:#BDD8EC;     /* lighter blue — borders */
+    --sky-light:#DCEAF5;   /* very light blue — section washes */
+    --sky-wash:#EFF6FB;    /* near-white blue — card backgrounds */
+    --paper:#F7F7F5;       /* page background */
+    --ink:#33383D;         /* body text */
+    --ink-soft:#5B6470;    /* muted text */
+    --gold:#F2B441;        /* warm accent — buttons, highlights */
+    --gold-deep:#D99A2B;
+    --white:#FFFFFF;
+    --radius:18px;
+    --shadow:0 6px 24px rgba(30,58,95,0.10);
+    --font-head:'Nunito',-apple-system,'Segoe UI',sans-serif;
+    --font-body:'Inter',-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--font-body);line-height:1.6;
+  }
+  h1,h2,h3,h4{font-family:var(--font-head);color:var(--navy);margin:0 0 12px;line-height:1.2;}
+  p{margin:0 0 14px;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .container{max-width:1140px;margin:0 auto;padding:0 24px;}
+  .section{padding:72px 0;}
+  .eyebrow{display:inline-block;font-weight:700;color:var(--gold-deep);text-transform:uppercase;font-size:13px;letter-spacing:0.06em;margin-bottom:10px;}
+  .section-heading{font-size:clamp(26px,4vw,38px);}
+  .section-lead{color:var(--ink-soft);font-size:17px;max-width:640px;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;
+    font-family:var(--font-head);font-weight:800;font-size:15px;text-decoration:none;
+    border:2px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px;}
+  .btn--primary{background:var(--gold);color:var(--navy-deep);box-shadow:0 6px 18px rgba(242,180,65,0.4);}
+  .btn--primary:hover{box-shadow:0 10px 24px rgba(242,180,65,0.5);}
+  .btn--outline{background:transparent;color:var(--navy);border-color:var(--navy);}
+  .btn--outline:hover{background:var(--navy);color:var(--white);}
+  .btn--light{background:var(--white);color:var(--navy-deep);}
+  .btn--sm{padding:10px 18px;font-size:13px;}
+  .btn svg{width:18px;height:18px;}
+
+  /* ============ 2. HEADER / NAV ============ */
+  .site-header{
+    position:sticky;top:0;z-index:50;background:rgba(247,247,245,0.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--sky-mid);
+  }
+  .site-header__inner{
+    max-width:1140px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .site-logo img{height:38px;width:auto;}
+  .site-nav{display:flex;align-items:center;gap:26px;}
+  .site-nav a{font-weight:700;font-size:14px;text-decoration:none;color:var(--navy-deep);}
+  .site-nav a:hover{color:var(--gold-deep);}
+  .nav-toggle{display:none;background:none;border:none;padding:8px;cursor:pointer;color:var(--navy);}
+  .nav-toggle svg{width:26px;height:26px;}
+
+  @media (max-width:860px){
+    .site-nav{
+      position:fixed;top:70px;left:0;right:0;bottom:0;background:var(--paper);
+      flex-direction:column;justify-content:flex-start;align-items:stretch;
+      padding:24px;gap:4px;transform:translateX(100%);transition:transform .25s ease;
+    }
+    .site-nav.is-open{transform:translateX(0);}
+    .site-nav a{padding:14px 8px;border-bottom:1px solid var(--sky-light);}
+    .nav-toggle{display:block;}
+  }
+
+  /* ============ 3. HERO ============ */
+  .hero{padding:64px 0 40px;}
+  .hero__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--sky-wash);border:1px solid var(--sky-mid);color:var(--navy-soft);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:18px;}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);}
+  .hero h1{font-size:clamp(32px,5vw,50px);}
+  .hero__lead{font-size:18px;color:var(--ink-soft);max-width:520px;}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0;}
+  .trust-strip{display:flex;flex-wrap:wrap;gap:10px;}
+  .trust-strip .pill{margin:0;}
+
+  .hero__media{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3;
+    background:linear-gradient(135deg,var(--sky-light),var(--sky-mid));animation:float 6s ease-in-out infinite;}
+  .hero__media img{width:100%;height:100%;object-fit:cover;}
+  .hero__media .img-fallback,.about-media .img-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--navy-soft);font-weight:700;font-size:14px;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @media (prefers-reduced-motion: reduce){ .hero__media{animation:none;} }
+
+  @media (max-width:860px){
+    .hero__grid{grid-template-columns:1fr;}
+    .hero__media{order:-1;}
+  }
+
+  /* ============ 4. WHY US ============ */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px;}
+  .why-card{background:var(--white);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow);transition:transform .18s ease;}
+  .why-card:hover{transform:translateY(-4px);}
+  .why-card svg{width:30px;height:30px;color:var(--gold-deep);margin-bottom:14px;}
+  .why-card h3{font-size:16px;margin-bottom:6px;}
+  .why-card p{font-size:14px;color:var(--ink-soft);margin:0;}
+  @media (max-width:860px){ .why-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:540px){ .why-grid{grid-template-columns:1fr;} }
+
+  /* ============ 5. CLASSES ============ */
+  .section--wash{background:var(--sky-wash);}
+  .class-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:36px;}
+  .class-card{background:var(--white);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease;}
+  .class-card:hover{transform:translateY(-4px);}
+  .class-card .badge{display:inline-block;background:var(--sky-light);color:var(--navy-soft);font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px;align-self:flex-start;}
+  .class-card h3{font-size:22px;}
+  .class-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft);font-weight:600;margin-bottom:14px;}
+  .class-card p{color:var(--ink-soft);font-size:15px;}
+  .stage-list{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:8px;flex-grow:1;}
+  .stage-list li{font-size:13px;color:var(--ink-soft);background:var(--sky-wash);border-radius:10px;padding:10px 12px;}
+  .stage-list strong{color:var(--navy-deep);}
+  @media (max-width:760px){ .class-grid{grid-template-columns:1fr;} }
+
+  /* ============ 6. ABOUT ============ */
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start;margin-top:20px;}
+  .about-media{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:3/4;
+    background:linear-gradient(135deg,var(--sky-light),var(--sky-mid));}
+  .about-media img{width:100%;height:100%;object-fit:cover;}
+  .pull-quote{border-left:4px solid var(--gold);padding:6px 0 6px 20px;margin:20px 0;font-style:italic;color:var(--navy-soft);font-size:17px;}
+  .founder-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;}
+  .founder-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+  .founder-avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;margin-bottom:10px;}
+  .founder-card h4{font-size:15px;margin-bottom:2px;}
+  .founder-card .role{font-size:12px;color:var(--gold-deep);font-weight:700;margin-bottom:8px;}
+  .founder-card p{font-size:13px;color:var(--ink-soft);margin:0;}
+  .awards-list{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .awards-list li{display:flex;gap:12px;align-items:flex-start;background:var(--sky-wash);border-radius:14px;padding:14px 16px;font-size:14px;}
+  .awards-list svg{width:20px;height:20px;flex-shrink:0;color:var(--gold-deep);margin-top:2px;}
+  .awards-list strong{color:var(--navy-deep);}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} .founder-cards{grid-template-columns:1fr;} }
+
+  /* ============ 7. GALLERY ============ */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;}
+  .gallery-item{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;cursor:pointer;background:linear-gradient(135deg,var(--sky-light),var(--sky-mid));box-shadow:var(--shadow);border:none;padding:0;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease;}
+  .gallery-item:hover img{transform:scale(1.06);}
+  .gallery-item .img-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:12px;font-weight:700;color:var(--navy-soft);}
+  .gallery-video{margin-top:20px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--navy-deep);line-height:0;}
+  .gallery-video video{width:100%;height:auto;display:block;}
+  @media (max-width:760px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(21,43,71,0.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;}
+  .lightbox.is-open{display:flex;}
+  .lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;}
+  .lightbox-close{position:absolute;top:24px;right:28px;background:none;border:none;color:var(--white);font-size:34px;cursor:pointer;line-height:1;}
+  .lightbox-close:focus-visible{outline:3px solid var(--gold);}
+
+  /* ============ 8. TESTIMONIALS ============ */
+  .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px;}
+  .testimonial-card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+  .testimonial-card .stars{color:var(--gold-deep);letter-spacing:2px;margin-bottom:10px;}
+  .testimonial-card p{font-style:italic;color:var(--ink);font-size:15px;}
+  .testimonial-card .name{font-weight:700;color:var(--navy-deep);font-size:14px;}
+  .testimonial-card .role{font-size:12px;color:var(--ink-soft);}
+  @media (max-width:860px){ .testimonial-grid{grid-template-columns:1fr;} }
+
+  /* ============ 9. FAQ ============ */
+  .faq-list{max-width:760px;margin:36px auto 0;display:flex;flex-direction:column;gap:12px;}
+  .faq-list details{background:var(--white);border-radius:14px;padding:6px 22px;box-shadow:var(--shadow);}
+  .faq-list summary{cursor:pointer;font-family:var(--font-head);font-weight:700;padding:16px 0;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .faq-list summary::-webkit-details-marker{display:none;}
+  .faq-list summary::after{content:'+';font-size:22px;color:var(--gold-deep);flex-shrink:0;}
+  .faq-list details[open] summary::after{content:'−';}
+  .faq-list p{padding-bottom:18px;color:var(--ink-soft);margin:0;}
+  .faq-list summary:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px;}
+
+  /* ============ 10. CONTACT / FOOTER ============ */
+  .cta-band{background:var(--navy);color:var(--white);text-align:center;}
+  .cta-band h2{color:var(--white);}
+  .cta-band p{color:var(--sky-light);max-width:520px;margin-left:auto;margin-right:auto;}
+  .site-footer{background:var(--navy-deep);color:var(--sky-light);padding:56px 0 24px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,0.12);}
+  .footer-grid img{height:32px;margin-bottom:12px;}
+  .footer-grid h4{color:var(--white);font-size:14px;margin-bottom:12px;}
+  .footer-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .footer-grid a{color:var(--sky-light);text-decoration:none;font-size:14px;}
+  .footer-grid a:hover{color:var(--gold);}
+  .footer-bottom{padding-top:20px;font-size:13px;color:var(--sky-mid);text-align:center;}
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="#top" class="site-logo"><img src="images/logo-horizontal.png" alt="icodewithyou" /></a>
+    <nav class="site-nav" id="site-nav">
+      <a href="#classes">Classes</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="dsa-robotics-coding-singapore.html">DSA Guide</a>
+      <a class="btn btn--primary btn--sm" href="https://wa.me/6588633005?text=Hi!%20I%27d%20like%20to%20book%20a%20free%20trial%20class%20for%20my%20child." target="_blank" rel="noopener">Book a free trial</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero container">
+    <div class="hero__grid">
+      <div>
+        <span class="pill"><span class="dot"></span> Founded 2026 · Bishan, Singapore</span>
+        <h1>Learn to code.<br />Build things that matter.<br />Win with it.</h1>
+        <p class="hero__lead">Small-group coding, robotics and math classes for kids — real projects from week one, taught by someone who was sitting where your child is, not long ago.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://wa.me/6588633005?text=Hi!%20I%27d%20like%20to%20book%20a%20free%20trial%20class%20for%20my%20child." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.6 6.6 0 01-1.9-1.2 7.1 7.1 0 01-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4C10.4 9 10 8 9.8 7.6s-.4-.4-.5-.4h-.5a.9.9 0 00-.6.3 2.7 2.7 0 00-.9 2 4.7 4.7 0 00.9 2.4 10.5 10.5 0 004.5 4c.6.2 1.1.4 1.5.5a3.6 3.6 0 001.6.1 2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+            Book a free trial class
+          </a>
+          <a class="btn btn--outline" href="#classes">See our classes</a>
+        </div>
+        <div class="trust-strip">
+          <span class="pill">Max 4 students per class</span>
+          <span class="pill">Ages 5–12</span>
+          <span class="pill">Bishan, Singapore</span>
+        </div>
+      </div>
+      <div class="hero__media">
+        <!-- EDIT: replace with images/hero.jpg — a real photo of kids building robots. See images/README.md -->
+        <img src="images/hero.jpg" alt="Kids building a robot together at an icodewithyou class" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-fallback">[Photo: students building robots — add images/hero.jpg]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="section container">
+    <span class="eyebrow">Why icodewithyou</span>
+    <h2 class="section-heading">Small classes, real projects, real results</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"/><circle cx="18" cy="7" r="3" opacity="0.5"/></svg>
+        <h3>Small class sizes</h3>
+        <p>Max 4 students per class — nobody gets left behind.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+        <h3>Hands-on robot kits</h3>
+        <p>Real hardware and real code, not just worksheets.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v6l-6 9h18l-6-9V3"/></svg>
+        <h3>Ages 5–12</h3>
+        <p>Lower Primary and Upper Primary classes, built for each stage.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>
+        <h3>Award-winning students</h3>
+        <p>Our students placed 4th at IDE SumoBot (Nullspace, 2026).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLASSES ============ -->
+  <section id="classes" class="section section--wash">
+    <div class="container">
+      <span class="eyebrow">Classes</span>
+      <h2 class="section-heading">Find the right class for your child</h2>
+      <p class="section-lead">Two tracks today — more coming as we grow.</p>
+      <div class="class-grid">
+        <div class="class-card">
+          <span class="badge">Beginner</span>
+          <h3>Lower Primary</h3>
+          <div class="class-meta"><span>Ages 5–8</span><span>·</span><span>Max 4 students</span><span>·</span><span>Small group, in person</span></div>
+          <p>A gentle introduction to robotics — plenty of hands-on building before any coding.</p>
+          <ul class="stage-list">
+            <li><strong>Stage 1</strong> (first 12 lessons) — movement: building and driving robots using motors.</li>
+            <li><strong>Stage 2</strong> (after 12 lessons) — sensors: combining a sensor with a motor to build smarter robots.</li>
+          </ul>
+          <a class="btn btn--outline btn--sm" href="https://wa.me/6588633005?text=Hi!%20I%27d%20like%20to%20ask%20about%20the%20Lower%20Primary%20class." target="_blank" rel="noopener">Ask about this class</a>
+        </div>
+        <div class="class-card">
+          <span class="badge">Intermediate</span>
+          <h3>Upper Primary</h3>
+          <div class="class-meta"><span>Ages 9–12</span><span>·</span><span>Max 4 students</span><span>·</span><span>Small group, in person</span></div>
+          <p>Straight into sensors, motors and code — for kids ready to go further.</p>
+          <ul class="stage-list">
+            <li><strong>Stage 1</strong> — sensors, motors and coding together from lesson one.</li>
+            <li><strong>Stage 2</strong> — more advanced robot coding and behaviours.</li>
+          </ul>
+          <a class="btn btn--outline btn--sm" href="https://wa.me/6588633005?text=Hi!%20I%27d%20like%20to%20ask%20about%20the%20Upper%20Primary%20class." target="_blank" rel="noopener">Ask about this class</a>
+        </div>
+      </div>
+      <!-- EDIT: class times, term dates and pricing are not published yet — see CONTENT-TODO.md -->
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section container">
+    <div class="about-grid">
+      <div class="about-media">
+        <!-- EDIT: confirm the names in the alt text below match who's actually in this photo -->
+        <img src="images/founders.jpg" alt="icodewithyou instructors with students" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-fallback">[Photo: the founders — add images/founders.jpg]</div>
+      </div>
+      <div>
+        <span class="eyebrow">How this started</span>
+        <h2 class="section-heading">A robot taught me self-reliance</h2>
+        <p>I first got into coding in primary school using Scratch, and what started as a fun way to build simple games quickly turned into a genuine passion that I carried into secondary school. The moment that truly made it click was when I realized I could use logic and code to make digital ideas come alive in the physical world.</p>
+        <div class="pull-quote">"We started teaching because we believe every student should have the chance to build, experiment, and prove what they're capable of — no matter what roadblocks are in their way."</div>
+        <p>When the teacher-in-charge turned down my request to join a robotics competition because I lacked formal training, I didn't give up — I borrowed a Lego Mindstorms set from my uncle, registered as a private candidate, and taught myself everything needed to secure 7th place entirely on my own. That experience is why today, we want our students to feel empowered, supported, and ready to tackle any challenge they set their minds to.</p>
+
+        <div class="founder-cards">
+          <div class="founder-card">
+            <div class="founder-avatar">K</div>
+            <h4>Keyvon Chan Kei Yan</h4>
+            <div class="role">Founder &amp; Lead Instructor</div>
+            <p>A 16-year-old polytechnic student who started a robotics STEM class of his own.</p>
+          </div>
+          <div class="founder-card">
+            <div class="founder-avatar">K</div>
+            <h4>Keyzeon Chan Kei Jeun</h4>
+            <div class="role">Co-founder</div>
+            <!-- EDIT: add this founder's background — see CONTENT-TODO.md -->
+            <p>[One or two lines on this founder's background — competitions, degrees, what they teach.]</p>
+          </div>
+        </div>
+
+        <ul class="awards-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg><span><strong>Chang Jun Qi Josiah</strong> — 4th place, IDE SumoBot (Primary), Nullspace, 2026</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg><span><strong>Nadira Sze Yu Shahnawaz</strong> — 4th place, IDE SumoBot (Primary), Nullspace, 2026</span></li>
+        </ul>
+        <!-- EDIT: more awards to add — see CONTENT-TODO.md -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="section section--wash">
+    <div class="container">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="section-heading">Kids and their projects</h2>
+      <div class="gallery-grid" id="gallery-grid">
+        <button class="gallery-item" data-full="images/gallery-1.jpg"><img src="images/gallery-1.jpg" alt="Two students on stage at the IDE Series awards with instructor Li Hiang, holding a trophy and silver medals" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="img-fallback">[Photo 1]</div></button>
+        <button class="gallery-item" data-full="images/gallery-2.jpg"><img src="images/gallery-2.jpg" alt="Students receiving gold medals and a trophy at the IDE Series 2025 Singapore awards" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="img-fallback">[Photo 2]</div></button>
+        <button class="gallery-item" data-full="images/gallery-3.jpg"><img src="images/gallery-3.jpg" alt="IDE Maker Engineering Award, IDE Sumobot Champion trophy, and COSPACE Robot Challenge gold medals won by our students" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="img-fallback">[Photo 3]</div></button>
+        <button class="gallery-item" data-full="images/gallery-4.jpg"><img src="images/gallery-4.jpg" alt="Students receiving the Best Team Description Paper award on the icodewithyou, Region: Singapore stage" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="img-fallback">[Photo 4]</div></button>
+        <button class="gallery-item" data-full="images/gallery-5.jpg"><img src="images/gallery-5.jpg" alt="Students holding the RoboCup Singapore Best Achievement Award trophy at RoboCup Singapore Open" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="img-fallback">[Photo 5]</div></button>
+        <button class="gallery-item" data-full="images/gallery-6.jpg"><img src="images/gallery-6.jpg" alt="Students at the RoboCup Asia-Pacific Tianjin Invitational Tournament award ceremony" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="img-fallback">[Photo 6]</div></button>
+      </div>
+      <div class="gallery-video">
+        <video src="images/class-video.mp4" controls preload="metadata" playsinline title="icodewithyou class video"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section id="testimonials" class="section container">
+    <span class="eyebrow">Testimonials</span>
+    <h2 class="section-heading">What parents say</h2>
+    <!-- EDIT: replace with real parent quotes once collected — see CONTENT-TODO.md -->
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"[Parent quote — what changed for their kid.]"</p>
+        <div class="name">[Parent name]</div>
+        <div class="role">Parent of [student name]</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"[Parent quote — what changed for their kid.]"</p>
+        <div class="name">[Parent name]</div>
+        <div class="role">Parent of [student name]</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"[Parent quote — what changed for their kid.]"</p>
+        <div class="name">[Parent name]</div>
+        <div class="role">Parent of [student name]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="section section--wash">
+    <div class="container">
+      <span class="eyebrow center" style="display:block;text-align:center;">FAQ</span>
+      <h2 class="section-heading center">Questions parents ask</h2>
+      <div class="faq-list">
+        <details>
+          <summary>What age should we start?</summary>
+          <p>We take students from age 5 to 12. Lower Primary (ages 5–8) starts with movement and motors, then sensors. Upper Primary (ages 9–12) starts straight in on sensors, motors and coding together.</p>
+        </details>
+        <details>
+          <summary>Do we need to buy a kit beforehand?</summary>
+          <!-- EDIT: confirm exact kit/equipment policy — see CONTENT-TODO.md -->
+          <p>[Answer — do parents need to buy anything, or is equipment provided in class?]</p>
+        </details>
+        <details>
+          <summary>What if my child has no coding experience?</summary>
+          <p>That's the normal starting point — Robotics Lab assumes no prior experience and starts from the fundamentals.</p>
+        </details>
+        <details>
+          <summary>How big are the classes?</summary>
+          <p>Every class is capped at 4 students, so each child gets real, hands-on help every lesson.</p>
+        </details>
+        <details>
+          <summary>Is there a trial class?</summary>
+          <p>Yes — message us on WhatsApp to book a free trial class before committing to a term.</p>
+        </details>
+        <details>
+          <summary>Where are classes held?</summary>
+          <p>In Bishan, Singapore. Message us on WhatsApp for the exact address.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section cta-band">
+    <div class="container">
+      <h2>Ready to build something you're proud of?</h2>
+      <p>Book a free trial class — no pressure, no commitment, just an hour to see what it's like.</p>
+      <a class="btn btn--light" href="https://wa.me/6588633005?text=Hi!%20I%27d%20like%20to%20book%20a%20free%20trial%20class%20for%20my%20child." target="_blank" rel="noopener">Book a free trial class</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="images/logo-badge.png" alt="icodewithyou badge" />
+        <p>Small-group coding, robotics and math classes for kids in Bishan, Singapore.</p>
+        <a class="btn btn--primary btn--sm" href="https://wa.me/6588633005?text=Hi!%20I%27d%20like%20to%20book%20a%20free%20trial%20class%20for%20my%20child." target="_blank" rel="noopener">Message us on WhatsApp</a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#classes">Classes</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="dsa-robotics-coding-singapore.html">DSA Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:icodewithyou@gmail.com">icodewithyou@gmail.com</a></li>
+          <li><a href="tel:+6588633005">+65 8863 3005</a></li>
+          <li>Bishan, Singapore</li>
+          <li><a href="https://www.tiktok.com/@icodewithyou0" target="_blank" rel="noopener">TikTok @icodewithyou0</a></li>
+          <!-- EDIT: add Instagram/YouTube links once real — see CONTENT-TODO.md -->
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 icodewithyou. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Lightbox for gallery -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script>
+  // ---- Mobile nav toggle ----
+  var navToggle = document.getElementById('nav-toggle');
+  var siteNav = document.getElementById('site-nav');
+  navToggle.addEventListener('click', function () {
+    var isOpen = siteNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  siteNav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      siteNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ---- Gallery lightbox ----
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.gallery-item').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var full = btn.getAttribute('data-full');
+      var altText = btn.querySelector('img').getAttribute('alt');
+      lightboxImg.src = full;
+      lightboxImg.alt = altText;
+      lightbox.classList.add('is-open');
+    });
+  });
+  function closeLightbox() { lightbox.classList.remove('is-open'); lightboxImg.src = ''; }
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>

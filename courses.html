@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — icodewithyou</title>
+  <meta name="description" content="Courses in coding, robotics, and competitive math for kids and teens. Filter by level and goal to find the right fit." />
+  <meta property="og:title" content="Courses — icodewithyou" />
+  <meta property="og:description" content="Courses in coding, robotics, and competitive math for kids and teens." />
+  <meta property="og:image" content="images/og-image.png" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <img src="images/logo-horizontal.png" alt="icodewithyou" />
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="courses.html" aria-current="page">Courses</a>
+        <a href="awards.html">Awards</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html" class="btn btn--primary" style="padding: 10px 20px">Book a trial</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="section container">
+    <span class="eyebrow reveal">Courses</span>
+    <h1 class="section-heading reveal">Find the course that fits</h1>
+    <p class="section-lead reveal">From a first line of code to a competition entry — pick a level and a goal below.</p>
+
+    <div class="finder-panel reveal">
+      <h2 style="font-size: 1.1rem; margin-bottom: 16px;">Which course is right for me?</h2>
+      <div class="chip-group" id="level-filters">
+        <button class="chip is-active" data-level="all">All levels</button>
+        <button class="chip" data-level="Beginner">Beginner</button>
+        <button class="chip" data-level="Intermediate">Intermediate</button>
+        <button class="chip" data-level="Advanced">Advanced</button>
+      </div>
+      <div class="chip-group" id="goal-filters">
+        <button class="chip is-active" data-goal="all">Any goal</button>
+        <button class="chip" data-goal="build">Build something</button>
+        <button class="chip" data-goal="robot">Work with robots</button>
+        <button class="chip" data-goal="compete">Compete</button>
+        <button class="chip" data-goal="school">School support</button>
+      </div>
+    </div>
+
+    <div class="course-grid" id="course-grid">
+      <div class="card course-card reveal" data-level="Beginner" data-goal="robot">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="8" width="12" height="10" rx="2"/><path d="M9 8V5h6v3"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div>
+        <h3>Robotics Lab</h3>
+        <div class="badge-row">
+          <span class="badge">Ages 9-12</span>
+          <span class="badge">Beginner</span>
+          <span class="badge">Small group · in person</span>
+          <span class="badge">10 weeks</span>
+        </div>
+        <p>[One or two sentences on the robot kit used and what it does by the end.]</p>
+        <ul class="outcome-list">
+          <li>[Outcome — a concrete thing the student can do by the end.]</li>
+          <li>[Outcome — a concrete thing the student can do by the end.]</li>
+          <li>[Outcome — a concrete thing the student can do by the end.]</li>
+          <li>[Outcome — a concrete thing the student can do by the end.]</li>
+        </ul>
+      </div>
+
+      <div class="card course-card reveal" data-level="Advanced" data-goal="compete">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0z"/><path d="M5 4H3v2a4 4 0 004 4M19 4h2v2a4 4 0 01-4 4"/></svg></div>
+        <h3>Competitive Robotics</h3>
+        <div class="badge-row">
+          <span class="badge">Ages 12-16</span>
+          <span class="badge">Advanced</span>
+          <span class="badge">Team · in person</span>
+          <span class="badge">Ongoing season</span>
+        </div>
+        <p>[One or two sentences on which competition circuit this prepares students for.]</p>
+        <ul class="outcome-list">
+          <li>[Outcome — a concrete thing the student can do by the end.]</li>
+          <li>[Outcome — a concrete thing the student can do by the end.]</li>
+          <li>[Outcome — a concrete thing the student can do by the end.]</li>
+          <li>[Outcome — a concrete thing the student can do by the end.]</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="empty-state" id="course-empty" style="display: none;">
+      No courses match those filters yet. <a href="contact.html">Get in touch</a> and we'll help you find a fit.
+    </p>
+
+    <div class="section" style="padding-bottom: 0;">
+      <div class="parents-panel reveal">
+        <h2 class="section-heading">How enrolment works</h2>
+        <div class="steps-grid">
+          <div class="step-tile">
+            <div class="step-number">01</div>
+            <p>[One line — how quickly they can get a slot after booking.]</p>
+          </div>
+          <div class="step-tile">
+            <div class="step-number">02</div>
+            <p>[One line — what happens during the trial class.]</p>
+          </div>
+          <div class="step-tile">
+            <div class="step-number">03</div>
+            <p>[One line — how a course gets recommended after the trial.]</p>
+          </div>
+          <div class="step-tile">
+            <div class="step-number">04</div>
+            <p>[One line — when the first real class happens.]</p>
+          </div>
+        </div>
+        <p style="margin-top: 24px; font-weight: 700; color: var(--navy);">[Pricing line — e.g. "Courses start at $XX/month, trial class always free."]</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="images/logo-badge.png" alt="icodewithyou badge" />
+          <p>Real projects from week one — games, apps, robots, and competition entries.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="awards.html">Awards</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:icodewithyou@gmail.com">icodewithyou@gmail.com</a></li>
+            <li><a href="tel:+6588633005">+65 8863 3005</a></li>
+            <li><a href="https://www.tiktok.com/@icodewithyou0" target="_blank" rel="noopener">TikTok @icodewithyou0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 icodewithyou. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/courses.js"></script>
+</body>
+</html>
